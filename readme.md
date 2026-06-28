@@ -36,7 +36,7 @@ Chaque allocation est précédée d'un header discret de 32 octets aligné conte
 
 ### 🔄 3. `my_realloc(void *ptr, size_t size)`
 * Optimisation de taille : Si la nouvelle taille demandée est inférieure ou égale à la taille actuelle du bloc, le pointeur actuel est conservé sans déplacement de données.
-* Relocalisation sécurisée : Si le bloc doit grandir, une nouvelle zone est allouée, les données y sont copiées via `memcpy`, et l'ancienne zone est libérée sans risque de fuite en cas d'échec d'allocation.
+* Relocalisation sécurisée : Si le bloc doit grandir, une nouvelle zone est allouée, les données y sont copiées via `ft_memcpy`, et l'ancienne zone est libérée sans risque de fuite en cas d'échec d'allocation.
 
 ### 🧵 4. Thread-Safety (Multi-threading)
 L'intégralité de la bibliothèque est protégée contre les *Race Conditions* (accès simultanés par plusieurs threads) grâce à l'utilisation d'un verrou global `pthread_mutex_t`, rendant son utilisation parfaitement sûre au sein d'applications multi-threadées.
@@ -56,7 +56,8 @@ Le Makefile gère automatiquement la détection de l'architecture hôte via la v
 ```bash
 # Compiler le projet
 $ make
-
+cc main.c -L. -lft_malloc -Wl,-rpath,. -Iinclude -o test_malloc
+./test_malloc
 # Résultat attendu :
 # libft_malloc_x86_64_Linux.so  <- Bibliothèque réelle
 # libft_malloc.so               <- Lien symbolique
