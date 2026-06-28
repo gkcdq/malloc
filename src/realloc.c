@@ -16,7 +16,7 @@ void *my_realloc(void *ptr, size_t size)
     void *new_ptr = my_malloc(size);
     if (!new_ptr)
         return NULL;
-    memcpy(new_ptr, ptr, blk->size);
+    ft_memcpy(new_ptr, ptr, blk->size);
     my_free(ptr);
     return new_ptr;
 }

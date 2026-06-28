@@ -13,6 +13,7 @@
 # include <stdio.h>
 # include <pthread.h>
 # include <stdlib.h>
+# include "../libft/libft.h"
 
 typedef struct s_block
 {

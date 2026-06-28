@@ -1,6 +1,6 @@
 # 🛠️ Malloc - Dynamic Memory Allocation Library
 
-Ce projet consiste à réimplémenter les fonctions clés de gestion dynamique de la mémoire de la bibliothèque C standard (`malloc`, `free`, `realloc`), ainsi qu'une fonction de monitoring de l'état de la mémoire (`show_alloc_mem`). 
+Ce projet consiste à réimplémenter les fonctions clés de gestion dynamique de la mémoire de la bibliothèque C standard (`malloc`, `free`, `realloc`).
 
 L'objectif principal est de concevoir un allocateur d'arènes mémoire efficace, limitant les appels système coûteux (`mmap`, `munmap`) tout en garantissant un alignement strict et la sécurité des accès concurrents (*Thread-Safety*).
 
