@@ -6,7 +6,7 @@
 
 int main()
 {
-    printf("--- Test des adresses ---\n");
+    printf("Test des adresses\n");
     char *map1 = my_malloc(10);
     char *map2 = my_malloc(10);
 
@@ -16,12 +16,12 @@ int main()
     printf("Test Realloc\n");
 
     t_block *blk_avant = (t_block *)map1 - 1;
-    printf("Taille stockée AVANT realloc : %zu octets\n", blk_avant->size);
+    printf("AVANT realloc : %zu octets\n", blk_avant->size);
 
     map1 = my_realloc(map1, 80);
     
     t_block *blk_apres = (t_block *)map1 - 1;
-    printf("Taille stockée APRÈS realloc  : %zu octets\n", blk_apres->size);
+    printf("APRES realloc  : %zu octets\n", blk_apres->size);
 
     my_free(map1);
     my_free(map2);
