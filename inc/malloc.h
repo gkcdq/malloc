@@ -6,6 +6,7 @@
 #define ALIGN16(size) (((size) + 15) & ~15)
 
 # include <unistd.h>
+# include <string.h>
 # include <stddef.h>
 # include <sys/mman.h>
 # include <sys/resource.h>
@@ -32,6 +33,7 @@ extern pthread_mutex_t g_malloc_mutex;
 
 void *my_malloc(size_t size);
 void my_free(void *ptr);
+void *my_realloc(void *ptr, size_t size);
 size_t alignPage(size_t total_size);
 
 #endif
